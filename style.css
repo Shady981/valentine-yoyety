@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #ffc0cb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* خلفية قلوب + اسم */
+.heart-wall {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.heart-wall::after {
+    content:
+    "❤️ 💖 YOYETY 💕 💘 ❤️ YOYETY 💖 💕 💘 ❤️ YOYETY 💖 💕 💘 ❤️ YOYETY 💖 💕 💘";
+    font-size: clamp(22px, 4vw, 40px);
+    line-height: 1.6;
+    word-break: break-word;
+    opacity: 0.35;
+}
+
+/* الكارد */
+.container {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.95);
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+h1 {
+    color: #e60073;
+    margin-bottom: 10px;
+}
+
+/* زر الموسيقى */
+#music-btn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #ff85c1;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#music-btn:hover {
+    background: #ff1493;
+}
+
+#question {
+    margin-bottom: 20px;
+}
+
+#answers button,
+#replay {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 14px;
+    background: #ff69b4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#answers button:hover,
+#replay:hover {
+    background: #ff1493;
+}
+
+.hidden {
+    display: none;
+}
+
+/* رسالة الحب */
+.love-message {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.love-message h3 {
+    text-align: center;
+    color: #ff1493;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #e60073;
+}
+
+/* قلوب عند اللمس */
+.click-heart {
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+    animation: pop 1s ease-out forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(2); opacity: 0; }
+}
